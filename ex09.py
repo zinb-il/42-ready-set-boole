@@ -56,8 +56,12 @@ def main() -> None:
         ("AB|!", [[], []], set()),
         ("AB!&", [[-2, 0, 4], [0]], {-2, 4}),
         ("AB&C|", [[1, 2], [2, 3], [0, 1]], {0, 1, 2}),
+        # 4 appartient à U mais ni à A ni à B.
         ("AB=C&", [[1, 2], [2, 3], [2, 4]], {2, 4}),
         ("AB>C&", [[1, 2], [2, 3], [1, 3, 4]], {3, 4}),
+        # Deux essais de robustesse pour les listes avec répétitions.
+        ("A", [[1, 1, 2]], {1, 2}),
+        ("AB&", [[1, 1], [1]], {1}),
     ]
     reussis = 0
     for formula, sets, attendu in tests:
@@ -72,7 +76,7 @@ def main() -> None:
                 and all(type(x) is int for x in obtenu)
                 and len(obtenu) == len(attendu)
                 and set(obtenu) == attendu):
-            print(f"OK  {formula}  ->  {obtenu}")
+            print(f"OK  {formula}  ->  {obtenu} attendu {list(attendu)}")
             reussis += 1
         else:
             print(f"ÉCHEC  {formula!r} avec {sets}, obtenu {obtenu!r}, attendu {sorted(attendu)}")
